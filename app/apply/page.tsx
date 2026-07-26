@@ -1,0 +1,2 @@
+import {prisma} from '@/lib/db';import {ApplicationForm} from '@/components/Forms';import {notFound} from 'next/navigation';
+export default async function Apply({searchParams}:any){const job=await prisma.job.findUnique({where:{id:String(searchParams.job||'')}});if(!job||job.status!=='PUBLISHED')notFound();return <main className="container" style={{padding:'52px 24px'}}><h1>Apply for {job.title}</h1><ApplicationForm jobId={job.id}/></main>}

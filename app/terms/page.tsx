@@ -1,0 +1,1 @@
+export default function Terms(){return <main className="container" style={{padding:'52px 24px'}}><h1>Terms & Conditions</h1><p>Use of this website is subject to lawful use, accurate submissions, and Apex Recruitment Agency review of any application or inquiry.</p></main>}

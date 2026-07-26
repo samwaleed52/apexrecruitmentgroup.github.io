@@ -1,0 +1,1 @@
+export default function About(){return <main className="container" style={{padding:'52px 24px'}}><h1>About Apex</h1><p>Apex Recruitment Agency connects ambitious professionals with employers that value performance, integrity, and growth.</p><p>We combine consultative recruitment practice with responsive service for candidates and businesses.</p></main>}

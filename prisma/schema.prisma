@@ -1,0 +1,13 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "sqlite" url = env("DATABASE_URL") }
+
+enum JobStatus { DRAFT PUBLISHED CLOSED }
+
+enum SubmissionStatus { RECEIVED NOTIFIED EMAIL_FAILED }
+
+model AdminUser { id String @id @default(cuid()) email String @unique passwordHash String createdAt DateTime @default(now()) }
+model Job { id String @id @default(cuid()) slug String @unique title String clientName String industry String location String employmentType String experienceLevel String salary String? education String? languages String skills String description String responsibilities String requirements String benefits String? deadline DateTime? status JobStatus @default(DRAFT) createdAt DateTime @default(now()) updatedAt DateTime @updatedAt applications JobApplication[] }
+model JobApplication { id String @id @default(cuid()) jobId String job Job @relation(fields:[jobId], references:[id], onDelete:Cascade) fullName String email String phone String country String city String nationality String currentJobTitle String yearsExperience Int education String skills String languages String linkedin String? availability String expectedSalary String? preferredLocation String? coverLetter String? additionalInfo String? status SubmissionStatus @default(RECEIVED) createdAt DateTime @default(now()) document UploadedDocument? }
+model UploadedDocument { id String @id @default(cuid()) applicationId String @unique application JobApplication @relation(fields:[applicationId], references:[id], onDelete:Cascade) originalName String storedName String path String mimeType String size Int createdAt DateTime @default(now()) }
+model EmployerInquiry { id String @id @default(cuid()) companyName String contactPerson String jobTitle String email String phone String industry String numberOfPositions Int positions String location String employmentType String requiredExperience String requiredLanguages String hiringTimeline String additionalInfo String? status SubmissionStatus @default(RECEIVED) createdAt DateTime @default(now()) }
+model ContactMessage { id String @id @default(cuid()) name String email String phone String? subject String message String status SubmissionStatus @default(RECEIVED) createdAt DateTime @default(now()) }
