@@ -1,0 +1,1 @@
+import {ContactForm} from '@/components/Forms';export const metadata={title:'Contact | Apex Recruitment Agency'};export default function Contact(){return <main className="container" style={{padding:'52px 24px'}}><h1>Contact Apex Recruitment Agency</h1><p className="muted">Send our team a message and we will respond as soon as possible.</p><ContactForm/></main>}

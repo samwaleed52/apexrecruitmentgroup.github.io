@@ -1,0 +1,1 @@
+export default function Privacy(){return <main className="container" style={{padding:'52px 24px'}}><h1>Privacy Policy</h1><p>We process application, CV, inquiry, and contact information for recruitment and business communication purposes. Personal information is stored securely and not published publicly.</p></main>}
